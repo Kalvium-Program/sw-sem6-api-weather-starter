@@ -8,6 +8,7 @@ READINGS = {
     "2026-03-01": (200, {"station": "USW00094728", "date": "2026-03-01", "precip_mm": 4.0, "units": "mm"}),
     "2026-03-02": (200, {"station": "USW00094728", "date": "2026-03-02", "precip_mm": 0.0, "units": "mm"}),
     "2026-03-03": (200, {"station": "USW00094728", "date": "2026-03-03", "precip": 0.16, "units": "in"}),
+    "2026-03-05": (200, {"station": "USW00094728", "date": "2026-03-05", "precip_mm": 1.2, "units": "mm"}),
     "2026-03-09": (404, {"error": "no observation for this date"}),
 }
 
@@ -20,7 +21,7 @@ class Handler(BaseHTTPRequestHandler):
             status, body = 404, {"error": "unknown path"}
         elif day == "2026-03-05":
             time.sleep(10)
-            status, body = READINGS["2026-03-02"]
+            status, body = READINGS["2026-03-05"]
         else:
             status, body = READINGS.get(day, (404, {"error": "no observation for this date"}))
         payload = json.dumps(body).encode()
